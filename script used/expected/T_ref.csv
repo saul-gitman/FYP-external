@@ -1,0 +1,8 @@
+T_K,phi,rho_bulk_kg_m3,solid_method,solid_trans_mW_mK,solid_par_mW_mK,gas_method,gas_trans_mW_mK,gas_par_mW_mK,radiation_method,radiation_trans_mW_mK,radiation_par_mW_mK,convection_method,convection_trans_mW_mK,convection_par_mW_mK,total_trans_mW_mK,total_par_mW_mK,anisotropy,note
+250,0.98224,19.93,formula,35.5198,71.0395,knudsen,21.7718,21.7718,opaque_walls,0.087,0.087,rayleigh,0.0,0.0,57.3786,92.8983,1.619,
+275,0.98224,19.93,formula,35.5198,71.0395,knudsen,23.7101,23.7101,opaque_walls,0.1158,0.1158,rayleigh,0.0,0.0,59.3457,94.8655,1.5985,
+300,0.98224,19.93,formula,35.5198,71.0395,knudsen,25.6461,25.6461,opaque_walls,0.1503,0.1503,rayleigh,0.0,0.0,61.3162,96.836,1.5793,
+325,0.98224,19.93,formula,35.5198,71.0395,knudsen,27.4336,27.4336,opaque_walls,0.1911,0.1911,rayleigh,0.0,0.0,63.1445,98.6642,1.5625,
+350,0.98224,19.93,formula,35.5198,71.0395,knudsen,29.2189,29.2189,opaque_walls,0.2387,0.2387,rayleigh,0.0,0.0,64.9774,100.4972,1.5466,
+375,0.98224,19.93,formula,35.5198,71.0395,knudsen,31.0508,31.0508,opaque_walls,0.2936,0.2936,rayleigh,0.0,0.0,66.8641,102.3839,1.5312,
+400,0.98224,19.93,formula,35.5198,71.0395,knudsen,32.8804,32.8804,opaque_walls,0.3563,0.3563,rayleigh,0.0,0.0,68.7565,104.2762,1.5166,

@@ -1,0 +1,137 @@
+--- a/aerosim/core/state.py
++++ b/aerosim/core/state.py
+@@ -52,6 +52,16 @@
+             values[k] = float(v)
+             if not math.isfinite(values[k]):
+                 raise ValueError(f"input '{k}' must be a finite number")
++        for key in ("k_wall", "n"):
++            if key in values and values[key] <= 0:
++                raise ValueError(f"{key} must be positive")
++        if row == "gas" and not 0 < values.get("alpha", 1) <= 1:
++            raise ValueError("thermal accommodation must be in (0, 1]")
++        for key in ("cracks", "cracked"):
++            if key in values and not 0 <= values[key] <= 100:
++                raise ValueError(f"{key} must be in [0, 100] %")
++        if row == "radiation" and method == "rosseland" and self.results["structure"]["phi"] >= 1:
++            raise ValueError("Rosseland requires nonzero extinction")
+         if row == "structure":
+             structure, conditions = None, {}
+         else:
+@@ -61,6 +71,10 @@
+         start = time.perf_counter()
+         result = mod.run(structure, values, conditions)
+         registry.check_result(row, result, f"aerosim/{row}/{method}.py")
++        for key in ("k_trans", "k_par"):
++            if key in result and not math.isfinite(result[key]):
++                raise ValueError(f"{key} must be finite")
++        result["_inputs"] = values
+         result["seconds"] = round(time.perf_counter() - start, 3)
+         result["method"] = method
+         result.setdefault("notes", [])
+@@ -134,6 +148,6 @@
+ 
+     def snapshot(self):
+         return {
+-            "results": {row: public(r) for row, r in self.results.items()},
++            "results": {row: public(r) | {"inputs": r["_inputs"]} for row, r in self.results.items()},
+             "totals": self.totals(),
+         }
+--- a/aerosim/__main__.py
++++ b/aerosim/__main__.py
+@@ -26,9 +26,15 @@
+ 
+ def run(pairs):
+     state = State()
+-    for pair in pairs:  # each "row=method" runs with its default inputs, in the order given
++    methods = {r: state.results[r]["method"] for r in state.order}
++    for pair in pairs:
+         row, method = pair.split("=")
+-        state.run(row, method)
++        state.module(row, method)
++        methods[row] = method
++    deps = {r: (["structure"] if r != "structure" else []) +
++            list(getattr(state.module(r, m), "USES", [])) for r, m in methods.items()}
++    for row in TopologicalSorter(deps).static_order():
++        state.run(row, methods[row])
+     for row in state.order:
+         r = state.results[row]
+         title = state.rows[row]["module"].ROW
+--- a/web/app.js
++++ b/web/app.js
+@@ -36,6 +36,7 @@
+ function buildRow(row) {
+   const last = SNAP.results[row.key];
+   chosen[row.key] = Math.max(0, row.methods.findIndex(m => m.key === (last && last.method)));
++  if (last?.inputs) values[row.key + "/" + last.method] = { ...last.inputs };
+   const el = document.createElement("div");
+   el.className = "row" + (row.key === ROWS[0].key || row.key === ROWS[1].key ? " open" : "");
+   el.dataset.row = row.key;
+@@ -60,7 +61,7 @@
+     b.innerHTML = `${esc(m.NAME)}<span class="lvl">${esc(mark)}</span>`;
+     hover(b, `<b>${esc(m.NAME)}</b> · ${esc(m.LEVEL)}<br>${esc(m.HELP)}<div class="eq">${esc(m.EQUATION)}</div>` +
+              `<div class="meta">${esc(m.SOURCE)} · ${esc(m.COST)}</div>`);
+-    b.onclick = () => { chosen[row.key] = j; renderInputs(row); };
++    b.onclick = () => { chosen[row.key] = j; dirty.add(row.key); renderInputs(row); renderAll(); };
+     cap.appendChild(b);
+   });
+   el.querySelector(".start").onclick = () => run(row);
+@@ -113,6 +114,10 @@
+   const t = SNAP.totals, f = document.getElementById("footer");
+   const names = [...new Set([...t.stale, ...ROWS.filter(r => dirty.has(r.key)).map(r => r.ROW)])];
+   f.classList.toggle("stale", names.length > 0);
++  if (names.length) {
++    f.textContent = UI.STALE.replace("{rows}", names.join(", "));
++    return;
++  }
+   f.innerHTML = `<div class="formula">${esc(t.formula)}</div>` +
+     `<div class="line">${esc(t.k_trans_text)}</div><div class="line">${esc(t.k_par_text)}</div>` +
+     `<div class="small">${esc(t.anisotropy_text)}</div>` +
+@@ -127,6 +132,13 @@
+   const btn = el.querySelector(".start"), bar = el.querySelector(".bar"), res = el.querySelector(".result");
+   const inputs = {};
+   el.querySelectorAll(".inputs input").forEach(inp => { inputs[inp.dataset.key] = Number(inp.value); });
++  if ([...el.querySelectorAll(".inputs input")].some(i => !i.value.trim() || !Number.isFinite(Number(i.value)))) {
++    res.classList.add("error");
++    res.textContent = "Enter a finite number in every field.";
++    return;
++  }
++  const fields = el.querySelectorAll(".inputs input, .capsule button");
++  fields.forEach(e => e.disabled = true);
+   btn.disabled = true;
+   btn.textContent = UI.RUNNING;
+   bar.hidden = m.LEVEL !== "detailed";
+@@ -142,6 +154,7 @@
+     res.classList.add("error");
+     res.textContent = err.message;
+   }
++  fields.forEach(e => e.disabled = false);
+   btn.disabled = false;
+   btn.textContent = UI.START;
+   bar.hidden = true;
+--- a/.agent/tests/test_1215.py
++++ b/.agent/tests/test_1215.py
+@@ -0,0 +1,24 @@
++import pytest
++from aerosim.__main__ import run
++
++@pytest.mark.parametrize("row,method,fields", [
++    ("solid","formula",{"k_wall":-4}), ("solid","pixel_fv",{"k_wall":0}),
++    ("gas","knudsen",{"alpha":0}), ("gas","local_knudsen",{"alpha":3}),
++    ("structure","honeycomb_defects",{"cracked":150}), ("radiation","rosseland",{"n":0})])
++def test_ranges(state,row,method,fields):
++    with pytest.raises(ValueError):
++        state.run(row,method,fields)
++
++def test_no_extinction(state):
++    state.run("structure","honeycomb",{"t":0})
++    with pytest.raises(ValueError):
++        state.run("radiation","rosseland")
++
++def test_restore(state):
++    state.run("solid","formula",{"k_wall":7})
++    assert state.snapshot()["results"]["solid"]["inputs"]["k_wall"]==7
++
++def test_cli_order(capsys):
++    run(["solid=pixel_fv","structure=honeycomb_defects"])
++    output=capsys.readouterr().out
++    assert "re-run" not in output and "45.4" in output
