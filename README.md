@@ -10,7 +10,13 @@ cd FYP-external
 python -m pip install -e ".[dev,plot]" pandas
 ```
 
-## [3.2.3 Kcond GPU Solver](K_cond_GPU_solver/colab_k_cond.py)
+## [3.2.3 Web Simulator (Aerosim)](aerosim)
+
+```bash
+python -m aerosim serve
+```
+
+## [3.2.4 Kcond GPU Solver](K_cond_GPU_solver/colab_k_cond.py)
 
 **CuPy / CUDA 13.x**
 
@@ -19,12 +25,6 @@ python -m pip install cupy-cuda13x
 python "script used/run.py" full
 python "script used/run.py" refinement
 python "script used/run.py" epoxy
-```
-
-## [3.2.4 Web Simulator (Aerosim)](aerosim)
-
-```bash
-python -m aerosim serve
 ```
 
 ## 4.1 Simulation Results
