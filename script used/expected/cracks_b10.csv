@@ -1,8 +1,0 @@
-cracks_pct,phi,rho_bulk_kg_m3,solid_method,solid_trans_mW_mK,solid_par_mW_mK,gas_method,gas_trans_mW_mK,gas_par_mW_mK,radiation_method,radiation_trans_mW_mK,radiation_par_mW_mK,convection_method,convection_trans_mW_mK,convection_par_mW_mK,total_trans_mW_mK,total_par_mW_mK,anisotropy,note
-0,0.98261,33.52,pixel_fv,619.1735,1395.6339,knudsen,25.6558,25.6558,opaque_walls,0.1503,0.1503,rayleigh,0.0,0.0,619.3238,1395.7842,2.2537,Gas conduction not added: already counted in Solid conduction
-2.5,0.98302,32.74,pixel_fv,100.8385,1363.6004,knudsen,25.6664,25.6664,opaque_walls,0.1503,0.1503,rayleigh,0.0,0.0,100.9888,1363.7508,13.504,Gas conduction not added: already counted in Solid conduction
-5,0.98345,31.91,pixel_fv,75.4139,1329.6539,knudsen,25.6777,25.6777,opaque_walls,0.1503,0.1503,rayleigh,0.0,0.0,75.5642,1329.8042,17.5983,Gas conduction not added: already counted in Solid conduction
-7.5,0.98389,31.06,pixel_fv,63.6379,1295.0829,knudsen,25.6891,25.6891,opaque_walls,0.1503,0.1503,rayleigh,0.0,0.0,63.7882,1295.2332,20.3052,Gas conduction not added: already counted in Solid conduction
-10,0.98431,30.25,pixel_fv,57.3227,1262.0186,knudsen,25.7001,25.7001,opaque_walls,0.1503,0.1503,rayleigh,0.0,0.0,57.473,1262.169,21.9611,Gas conduction not added: already counted in Solid conduction
-12.5,0.98472,29.46,pixel_fv,53.2204,1229.4186,knudsen,25.7109,25.7109,opaque_walls,0.1503,0.1503,rayleigh,0.0,0.0,53.3707,1229.5689,23.0383,Gas conduction not added: already counted in Solid conduction
-15,0.98518,28.57,pixel_fv,49.8459,1193.2768,knudsen,25.7229,25.7229,opaque_walls,0.1503,0.1503,rayleigh,0.0,0.0,49.9962,1193.4271,23.8704,Gas conduction not added: already counted in Solid conduction

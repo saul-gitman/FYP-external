@@ -4,7 +4,6 @@ import csv
 import json
 import math
 from pathlib import Path
-from statistics import mean, stdev
 
 from aerosim import __main__ as cli
 from aerosim.core.state import State
@@ -77,80 +76,6 @@ def sweeps(out):
             cli.sweep(out)
             path = out / "sweep.csv"
         count += check_sweep(path, EXPECTED / (group + ".csv"))
-    if count != 146:
-        raise ValueError(f"Expected 146 sweep rows, got {count}")
+    if count != 110:
+        raise ValueError(f"Expected 110 sweep rows, got {count}")
     print(f"{count} sweep rows agree with the HTML record.")
-
-
-def gaps(out):
-    out.mkdir(parents=True, exist_ok=True)
-    s = State()
-    reference = {
-        (int(x["px"]), int(x["seed"]), int(x["gap"])): x for x in read(EXPECTED / "paired_gaps.csv")
-    }
-    if len(reference) != 20:
-        raise ValueError("Expected 20 unique layouts.")
-    rows = []
-    stats = []
-    for px in (100, 200):
-        for seed in range(1, 6):
-            for gap in (0, 5):
-                shape = s.run(
-                    "structure",
-                    "honeycomb_defects",
-                    dict(
-                        cells=4,
-                        px_per_cell=px,
-                        seed=seed,
-                        spread=10,
-                        wall_var=20,
-                        cracks=gap,
-                        cracked=100,
-                        rho_wall=HANDOFF["rho_wall_kg_m3"],
-                    ),
-                )
-                s.run("gas", "knudsen")
-                s.run("radiation", "opaque_walls")
-                s.run("convection", "rayleigh")
-                fv = s.run("solid", "pixel_fv", {"k_wall": HANDOFF["k_wall_likely"]})
-                total = s.totals()
-                if total["stale"] or set(total["used"]) != {"solid", "radiation", "convection"}:
-                    raise ValueError(total)
-                row = dict(
-                    px=px,
-                    seed=seed,
-                    gap=gap,
-                    phi=shape["phi"],
-                    ktrans=1000 * total["k_trans"],
-                    kpar=1000 * total["k_par"],
-                    ratio=total["anisotropy"],
-                    energy=fv["energy_error"],
-                )
-                if not 0 <= row["energy"] < 1e-6:
-                    raise ValueError(row)
-                baseline = reference[px, seed, gap]
-                for key in ("phi", "ktrans", "kpar", "ratio"):
-                    if not math.isclose(row[key], float(baseline[key]), rel_tol=1e-7):
-                        raise ValueError(
-                            f"{px=} {seed=} {gap=} {key}: {row[key]} != {baseline[key]}"
-                        )
-                rows.append(row)
-                print(f"px={px} seed={seed} gap={gap}% transverse={row['ktrans']:.5f}", flush=True)
-        a, b = ([r["ktrans"] for r in rows if r["px"] == px and r["gap"] == g] for g in (0, 5))
-        pct = 100 * (1 - mean(b) / mean(a))
-        stats.append(
-            dict(
-                px=px,
-                intact_mean=mean(a),
-                intact_sd=stdev(a),
-                gap_mean=mean(b),
-                gap_sd=stdev(b),
-                reduction_pct=pct,
-            )
-        )
-        print(f"{px} pixels/pitch: reduction of mean k_perp = {pct:.2f}%")
-    for name, values in [("paired_gaps", rows), ("gap_summary", stats)]:
-        with (out / (name + ".csv")).open("w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=list(values[0]))
-            writer.writeheader()
-            writer.writerows(values)

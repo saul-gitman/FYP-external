@@ -110,9 +110,7 @@ const MODELS = [
   { row: "solid", ROW: "Solid conduction", color: "--solid", HELP: "Heat carried through the solid walls (BN / CNF / MTMS).",
     methods: [
       { NAME: "Formula", LEVEL: "fast", HELP: "Walls along the heat flow act like resistors in parallel. Across a honeycomb only half of the wall material points the right way.", EQUATION: "k∥ = (1−φ)k_w    k⊥ = ½(1−φ)k_w", SOURCE: "thin-wall cellular model; Collishaw & Evans 1994", COST: "instant",
-        INPUTS: { k_wall: { value: 4.0, unit: "W/m·K", status: "derived", help: "Conductivity of the wall material. Back-calculated from Chan et al. 2022 axial k." } }, result: "k⊥ 36.0 · k∥ 72.0" },
-      { NAME: "Pixel FV", LEVEL: "detailed", HELP: "Each pixel is a small resistor. Heat in = heat out at every pixel gives the temperature field. Sees cracks and irregular cells.", EQUATION: "Σ G_ij (T_j − T_i) = 0,  G_ij = 2k_i k_j/(k_i+k_j)", SOURCE: "finite volume; cross-check NASA PuMA", COST: "≈ 1 s",
-        INPUTS: { k_wall: { value: 4.0, unit: "W/m·K", status: "derived", help: "Conductivity of the wall material." }, pixels: { value: 300, unit: "px", status: "derived", help: "Grid size. More = slower, finer walls." } }, result: "k⊥ 28.4 · k∥ 72.0", field: true } ] },
+        INPUTS: { k_wall: { value: 4.0, unit: "W/m·K", status: "derived", help: "Conductivity of the wall material. Back-calculated from Chan et al. 2022 axial k." } }, result: "k⊥ 36.0 · k∥ 72.0" } ] },
   { row: "gas", ROW: "Gas conduction", color: "--gas", HELP: "Heat carried by the air inside the pores.",
     methods: [
       { NAME: "Knudsen", LEVEL: "fast", HELP: "Air conducts less when pores are not much bigger than the distance a molecule flies between collisions.", EQUATION: "k_g = k_air / (1 + 2βKn),  Kn = λ/d", SOURCE: "Kaganer 1969; Zeng et al. 1995", COST: "instant",

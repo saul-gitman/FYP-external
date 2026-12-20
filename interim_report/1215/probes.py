@@ -16,7 +16,6 @@ s=State()
 s.run('structure','honeycomb',{'pressure':.1})
 print('old gas after pressure change',s.results['gas']['k_gas'],s.stale())
 print('refreshed gas',s.run('gas','knudsen')['k_gas'])
-run(['structure=honeycomb_defects','solid=pixel_fv'])
 for kw in (4,61.4):
     s=State()
     p=s.results['structure']['phi']

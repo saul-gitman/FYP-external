@@ -55,14 +55,6 @@ def test_no_argument_sweep_is_unchanged(tmp_path):
     assert [[r[k] for k in geometry] for r in new] == [[r[k] for k in geometry] for r in old]
 
 
-def test_coupled_method_is_not_added_twice(tmp_path):
-    args = ["structure.px_per_cell=10:12:2", "structure=honeycomb_defects", "solid=pixel_fv"]
-    for r in rows(sweep_input(args, tmp_path)):  # tiny pictures: fast
-        assert "Gas conduction not added" in r["note"]
-        paths = sum(float(r[f"{k}_trans_mW_mK"]) for k in ("solid", "radiation", "convection"))
-        assert float(r["total_trans_mW_mK"]) == pytest.approx(paths, abs=1e-3)
-
-
 @pytest.mark.parametrize(
     "args,message",
     [
@@ -76,7 +68,7 @@ def test_coupled_method_is_not_added_twice(tmp_path):
         (["solid.k_wall=1"], "say what to sweep"),  # a held value alone sweeps nothing
         (["structure.T=290:310:2", "structure.T=300"], "cannot also be held"),
         (["structure.T=290:310:2", "solid.nope=3"], "no input 'nope'"),
-        (["solid=pixel_fv"], "say what to sweep"),
+        (["solid=gpu_solver"], "say what to sweep"),
     ],
 )
 def test_bad_sweep_is_refused_with_a_clear_message(tmp_path, args, message):

@@ -1,9 +1,6 @@
 """Physical limits and trends of the fast methods, and the no-double-counting rule."""
 
-import numpy as np
 import pytest
-
-from aerosim.solid.pixel_fv import solve
 
 
 def test_no_pores_gives_the_wall_conductivity_along_z(state):
@@ -39,27 +36,8 @@ def test_radiation_grows_with_t_cubed(state):
     assert k[1] / k[0] == pytest.approx(8, rel=1e-9)
 
 
-def test_pixel_solver_uniform_and_series_layers():
-    assert solve(np.full((20, 30), 2.5))[0] == pytest.approx(2.5, rel=1e-9)
-    layers = np.ones((20, 40))
-    layers[:, 20:] = 4.0  # two layers in series across x: k = 2/(1/1 + 1/4)
-    assert solve(layers)[0] == pytest.approx(1.6, rel=1e-9)
-    assert solve(layers.T)[0] == pytest.approx(2.5, rel=1e-9)  # the same layers in parallel
-
-
-def test_coupled_result_is_not_added_twice(state):
-    state.run("solid", "pixel_fv")
-    t = state.totals()
-    assert t["k_trans"] == pytest.approx(
-        state.results["solid"]["k_trans"] + state.results["radiation"]["k_trans"]
-    )
-    assert "(solid+gas)" in t["k_trans_text"]
-    assert any("Gas conduction not added" in n for n in t["notes"])
-    assert not any("not counted" in n for n in t["notes"])
-
-
 def test_partly_overlapping_result_flags_the_lost_path(state):
-    state.run("solid", "pixel_fv")  # solid + gas
+    state.results["solid"]["covers"] = ["solid", "gas"]
     state.results["radiation"]["covers"] = ["gas", "rad"]  # a hypothetical second coupled method
     t = state.totals()
     assert "radiation" not in t["used"]

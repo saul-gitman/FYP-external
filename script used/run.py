@@ -67,7 +67,6 @@ def main():
     cpu_tasks = [
         "panels",
         "sweeps",
-        "gaps",
         "reference",
         "quick",
         "checks",
@@ -103,8 +102,8 @@ def main():
             from analysis_report import recorded
 
             recorded(out)
-        elif task in ("sweeps", "gaps"):
-            getattr(archive, task)(out)
+        elif task == "sweeps":
+            archive.sweeps(out)
         elif task in ("quick", "full"):
             offline.run_solver(out, task)
         elif task in ("reference", "refinement", "epoxy"):

@@ -39,7 +39,7 @@ INPUTS = honeycomb.INPUTS | {
         "value": 100,
         "unit": "px",
         "status": "derived",
-        "source": "numerical setting: walls 4 px wide; Pixel FV within 3 % of the formula (tests)",
+        "source": "numerical setting: walls drawn at least 4 px wide",
         "help": "Pixels per cell pitch. More = finer picture, slower runs.",
     },
     "spread": {

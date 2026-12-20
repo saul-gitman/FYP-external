@@ -7,7 +7,6 @@ Geometry as in the slides: flat-top hexagons, inner side l, wall t, unit cell L 
 import numpy as np
 
 from aerosim.core.constants import k_air, knudsen_beta, mean_free_path
-from aerosim.solid.pixel_fv import solve
 
 S3 = np.sqrt(3)
 
@@ -50,21 +49,19 @@ def raster_bounds(k):
 
 
 def main():
-    print("Slice model vs pixel FV (repo solver) vs lanes, l = 1, 200 px per l; k in units of k_h")
-    print(" t/l   kw/kh |  slice x  raster  lane x   FV x |  slice y  raster  lane y   FV y")
+    print("Slice model vs raster slices and lanes, l = 1, 200 px per l; k in units of k_h")
+    print(" t/l   kw/kh |  slice x  raster  lane x |  slice y  raster  lane y")
     for t in (0.1, 0.3):
         for kw, kh in ((1, 1), (10, 1), (1, 10), (200, 0.026)):
             sx, sy = closed_form(1.0, t, kw, kh)
             k = picture(1.0, t, kw, kh, 200)
-            row, ratio = [f"{t:4}  {kw / kh:6.4g} |"], []
+            row = [f"{t:4}  {kw / kh:6.4g} |"]
             for s, kk in ((sx, k), (sy, k.T)):
                 rs, lane = raster_bounds(kk)
-                fv = solve(kk)[0]
                 assert abs(rs / s - 1) < 0.01, "closed form disagrees with the raster slices"
-                assert lane <= fv * 1.0001 and fv <= s * 1.01, "FV outside the bounds"
-                row.append(f" {s / kh:7.4g} {rs / kh:7.4g} {lane / kh:7.4g} {fv / kh:6.4g} |")
-                ratio.append(fv / s)  # = R_slice / R_true
-            print("".join(row), f" R_slice/R_FV: x {ratio[0]:.2f}, y {ratio[1]:.2f}")
+                assert lane <= rs * 1.0001, "lane lower bound exceeds raster slice upper bound"
+                row.append(f" {s / kh:7.4g} {rs / kh:7.4g} {lane / kh:7.4g} |")
+            print("".join(row))
     uniform = closed_form(1.0, 0.2, 3.0, 3.0)
     assert np.allclose(uniform, 3.0), "uniform material must give back k"
 

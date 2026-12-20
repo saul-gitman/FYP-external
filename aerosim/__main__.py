@@ -2,13 +2,13 @@
 
 serve   start the web UI on http://localhost:8000
 run     print the k_total breakdown at the defaults (fast methods), e.g.
-        python -m aerosim run structure=honeycomb_defects solid=pixel_fv
+        python -m aerosim run structure=honeycomb_defects
 sweep   write results/sweep.csv: every k term against pore size d (fast methods)
 sweep ROW.INPUT=LO:HI[:N][:log] [hold=t|pitch|phi] [ROW=METHOD ...] [ROW.INPUT=VALUE ...]
         sweep one input, all others at their defaults (or held at VALUE), e.g.
         python -m aerosim sweep solid.k_wall=1:100:20:log
         python -m aerosim sweep structure.d=5:500:15:log hold=t
-        python -m aerosim sweep structure.cracks=0:15:7 structure=honeycomb_defects solid=pixel_fv
+        python -m aerosim sweep structure.cracks=0:15:7 structure=honeycomb_defects
         python -m aerosim sweep structure.pressure=0.1:101.325:12:log solid.k_wall=61.4
 """
 
@@ -140,7 +140,7 @@ def sweep_input(args, out_dir=RESULTS):
             raise ValueError(f"hold=pitch needs d ≤ the default pitch {d0 + t0:g} µm")
 
     heat = [r for r in state.order if r != "structure"]
-    # run a row after the rows its method USES (Pixel FV reads the Gas row's result)
+    # run a row after the rows its method USES
     uses = {r: [u for u in getattr(mods[r], "USES", []) if u in heat] for r in heat}
     order = list(TopologicalSorter(uses).static_order())
     points = []

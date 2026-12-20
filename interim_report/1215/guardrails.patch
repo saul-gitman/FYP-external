@@ -115,7 +115,7 @@
 +from aerosim.__main__ import run
 +
 +@pytest.mark.parametrize("row,method,fields", [
-+    ("solid","formula",{"k_wall":-4}), ("solid","pixel_fv",{"k_wall":0}),
++    ("solid","formula",{"k_wall":-4}),
 +    ("gas","knudsen",{"alpha":0}), ("gas","local_knudsen",{"alpha":3}),
 +    ("structure","honeycomb_defects",{"cracked":150}), ("radiation","rosseland",{"n":0})])
 +def test_ranges(state,row,method,fields):
@@ -132,6 +132,6 @@
 +    assert state.snapshot()["results"]["solid"]["inputs"]["k_wall"]==7
 +
 +def test_cli_order(capsys):
-+    run(["solid=pixel_fv","structure=honeycomb_defects"])
++    run(["solid=formula","structure=honeycomb_defects"])
 +    output=capsys.readouterr().out
-+    assert "re-run" not in output and "45.4" in output
++    assert "re-run" not in output

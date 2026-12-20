@@ -50,7 +50,7 @@ def run(structure, inputs, conditions):
     lam, beta = mean_free_path(T, p), knudsen_beta(inputs["alpha"])
     k_map = k_air(T) / (1 + 2 * beta * lam / np.where(pore, size, np.inf))
     k_gas = k_map[pore].mean()  # area average over the air pixels
-    k_map[~pore] = k_gas  # wall pixels: their air part takes the mean (used by Pixel FV)
+    k_map[~pore] = k_gas  # wall pixels: their air part takes the mean
     phi = structure["phi"]
     stride = int(np.ceil(max(pore.shape) / 128))
     return {

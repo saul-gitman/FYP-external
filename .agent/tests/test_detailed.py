@@ -17,45 +17,6 @@ def formula_trans(state):
     return phi * k_gas + 0.5 * (1 - phi) * 4.0
 
 
-# ---------------- solid: pixel finite volume ----------------
-def test_pixel_fv_ideal_honeycomb_matches_formula(state):
-    state.run("structure", "honeycomb_defects", IDEAL)
-    state.run("gas", "knudsen")
-    r = state.run("solid", "pixel_fv")
-    assert r["k_trans"] == pytest.approx(formula_trans(state), rel=0.05)
-    assert r["k_x"] == pytest.approx(r["k_y"], rel=0.07)  # in-plane isotropy (pixel staircase)
-    phi, k_gas = state.results["structure"]["phi"], state.results["gas"]["k_gas"]
-    assert r["k_par"] == pytest.approx(phi * k_gas + (1 - phi) * 4.0, rel=1e-9)  # exact
-    assert r["energy_error"] < 1e-8  # heat in = heat out
-
-
-def test_pixel_fv_on_fast_honeycomb_draws_the_ideal_picture(state):
-    r = state.run("solid", "pixel_fv")  # structure row is the fast Honeycomb here
-    assert r["k_trans"] == pytest.approx(formula_trans(state), rel=0.05)
-
-
-def test_pixel_fv_grid_refinement(state):
-    k = []
-    for px in (100, 200):
-        state.run("structure", "honeycomb_defects", IDEAL | {"cells": 2, "px_per_cell": px})
-        k.append(state.run("solid", "pixel_fv")["k_trans"])
-    assert k[1] == pytest.approx(k[0], rel=0.03)
-
-
-def test_cracks_cut_transverse_conduction_but_not_axial(state):
-    state.run("structure", "honeycomb_defects", IDEAL)
-    ideal = state.run("solid", "pixel_fv")
-    state.run("structure", "honeycomb_defects", IDEAL | {"cracks": 5})
-    cracked = state.run("solid", "pixel_fv")
-    assert cracked["k_trans"] < 0.9 * ideal["k_trans"]
-    assert cracked["k_par"] == pytest.approx(ideal["k_par"], rel=0.05)
-    # the share of cracked walls: 0 % is the uncracked picture, 50 % lands in between
-    state.run("structure", "honeycomb_defects", IDEAL | {"cracks": 5, "cracked": 0})
-    assert state.run("solid", "pixel_fv")["k_trans"] == pytest.approx(ideal["k_trans"])
-    state.run("structure", "honeycomb_defects", IDEAL | {"cracks": 5, "cracked": 50})
-    assert cracked["k_trans"] < state.run("solid", "pixel_fv")["k_trans"] < ideal["k_trans"]
-
-
 # ---------------- gas: local Knudsen and Monte Carlo ----------------
 def test_local_knudsen_wide_pores_give_the_fast_value(state):
     fast = state.results["gas"]["k_gas"]

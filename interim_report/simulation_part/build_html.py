@@ -271,7 +271,7 @@ def make_bars():
 # Values of Figure "bounds": Table verif_sim, Table coupling and Appendix slice (mW/m·K, reference wall).
 BOUNDS = [("Slice model, x (upper bound)", 78.0, "#b91c1c"), ("Slice model, y (upper bound)", 74.6, "#b91c1c"),
           ("Hashin–Shtrikman upper", 61.9, "#1d4ed8"), ("GPU step 2, true thickness", 61.84, "#0f766e"),
-          ("Thin-wall formula + gas", 61.2, "#111"), ("Pixel FV", 59.2, "#111"),
+          ("Thin-wall formula + gas", 61.2, "#111"),
           ("Hashin–Shtrikman lower", 27.0, "#1d4ed8"), ("Lanes model (lower bound)", 26.6, "#b91c1c")]
 
 

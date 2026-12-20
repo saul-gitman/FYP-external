@@ -41,30 +41,6 @@
       "structure.d=5:500:15:log",
       "solid.k_wall=78.78189328557784",
       "structure.rho_wall=1927.82434469321"
-    ],
-    "cracks_ref": [
-      "structure.cracks=0:15:7",
-      "structure=honeycomb_defects",
-      "solid=pixel_fv"
-    ],
-    "cracks_b10": [
-      "structure.cracks=0:15:7",
-      "structure=honeycomb_defects",
-      "solid=pixel_fv",
-      "solid.k_wall=78.78189328557784",
-      "structure.rho_wall=1927.82434469321"
-    ],
-    "cracked_ref": [
-      "structure.cracked=0:100:11",
-      "structure=honeycomb_defects",
-      "solid=pixel_fv"
-    ],
-    "cracked_b10": [
-      "structure.cracked=0:100:11",
-      "structure=honeycomb_defects",
-      "solid=pixel_fv",
-      "solid.k_wall=78.78189328557784",
-      "structure.rho_wall=1927.82434469321"
     ]
   },
   "web_totals": {

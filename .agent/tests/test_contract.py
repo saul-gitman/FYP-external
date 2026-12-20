@@ -11,7 +11,7 @@ from aerosim.core.state import State
 
 EXPECTED = {
     "structure": ["honeycomb", "honeycomb_defects"],
-    "solid": ["formula", "pixel_fv", "gpu_solver"],
+    "solid": ["formula", "gpu_solver"],
     "gas": ["knudsen", "local_knudsen", "monte_carlo"],
     "radiation": ["opaque_walls", "rosseland", "ray_tracing"],
     "convection": ["rayleigh", "lattice_boltzmann"],

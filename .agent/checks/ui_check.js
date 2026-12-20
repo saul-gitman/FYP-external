@@ -49,14 +49,9 @@ async function runRow(page, row, methodIndex) {
     console.log("tooltip:", (await page.locator("#tip").textContent()).slice(0, 90), "…");
     await page.screenshot({ path: path.join(OUT, "ui_2_hover.png") });
 
-    console.log("detailed solid/Pixel FV  :", await runRow(page, "solid", 1));
-    await page.waitForTimeout(800);
-    await page.screenshot({ path: path.join(OUT, "ui_3_pixel_fv.png") });
-
     console.log("detailed structure/defects:", await runRow(page, "structure", 1));
-    console.log("detailed solid/Pixel FV  :", await runRow(page, "solid", 1));
     await page.waitForTimeout(800);
-    await page.screenshot({ path: path.join(OUT, "ui_4_defects.png") });
+    await page.screenshot({ path: path.join(OUT, "ui_3_defects.png") });
     console.log("footer:", (await page.locator("footer").innerText()).replace(/\n/g, " | "));
   } finally {
     await browser.close();
