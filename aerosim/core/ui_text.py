@@ -3,7 +3,7 @@
 TITLE = "Aerogel k Simulator"
 BADGE = "v0.1"
 REMINDER = (
-    "Scope: Honeycomb and Honeycomb + defects only · k_total = k_solid + k_gas + k_rad + k_conv"
+    "Scope: Honeycomb only · k_total = k_solid + k_gas + k_rad + k_conv"
 )
 START = "▶ Start"
 RUNNING = "Running…"

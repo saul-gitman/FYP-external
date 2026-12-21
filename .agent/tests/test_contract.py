@@ -10,7 +10,7 @@ from aerosim.core import registry
 from aerosim.core.state import State
 
 EXPECTED = {
-    "structure": ["honeycomb", "honeycomb_defects"],
+    "structure": ["honeycomb"],
     "solid": ["formula", "gpu_solver"],
     "gas": ["knudsen", "local_knudsen", "monte_carlo"],
     "radiation": ["opaque_walls", "rosseland", "ray_tracing"],

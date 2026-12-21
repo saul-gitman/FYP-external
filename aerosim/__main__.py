@@ -2,13 +2,12 @@
 
 serve   start the web UI on http://localhost:8000
 run     print the k_total breakdown at the defaults (fast methods), e.g.
-        python -m aerosim run structure=honeycomb_defects
+        python -m aerosim run structure=honeycomb
 sweep   write results/sweep.csv: every k term against pore size d (fast methods)
 sweep ROW.INPUT=LO:HI[:N][:log] [hold=t|pitch|phi] [ROW=METHOD ...] [ROW.INPUT=VALUE ...]
         sweep one input, all others at their defaults (or held at VALUE), e.g.
         python -m aerosim sweep solid.k_wall=1:100:20:log
         python -m aerosim sweep structure.d=5:500:15:log hold=t
-        python -m aerosim sweep structure.cracks=0:15:7 structure=honeycomb_defects
         python -m aerosim sweep structure.pressure=0.1:101.325:12:log solid.k_wall=61.4
 """
 

@@ -8,15 +8,6 @@ from aerosim.core.constants import k_air, knudsen_beta, mean_free_path
 from aerosim.gas.monte_carlo import mean_chord
 from aerosim.radiation.ray_tracing import trace
 
-IDEAL = {"spread": 0, "wall_var": 0, "cracks": 0}
-
-
-def formula_trans(state):
-    """φ k_gas + ½ (1 − φ) k_wall with the counted porosity of the current picture."""
-    phi, k_gas = state.results["structure"]["phi"], state.results["gas"]["k_gas"]
-    return phi * k_gas + 0.5 * (1 - phi) * 4.0
-
-
 # ---------------- gas: local Knudsen and Monte Carlo ----------------
 def test_local_knudsen_wide_pores_give_the_fast_value(state):
     fast = state.results["gas"]["k_gas"]

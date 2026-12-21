@@ -5,7 +5,7 @@ from scipy import ndimage
 
 from aerosim.core.constants import SIGMA
 from aerosim.radiation import KAPPA_W, L_SAMPLE
-from aerosim.structure.honeycomb_defects import distance_to_wall, image_of
+from aerosim.structure._raster import distance_to_wall, image_of
 
 NAME = "Ray tracing"
 LEVEL = "detailed"

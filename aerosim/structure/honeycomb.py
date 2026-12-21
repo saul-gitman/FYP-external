@@ -57,7 +57,7 @@ INPUTS = {
     },
 }
 
-VIEW_CELLS = 4  # cells per side of the block shown in 3D (and drawn by Honeycomb + defects)
+VIEW_CELLS = 4  # cells per side of the block shown in 3D
 
 
 def block(pitch, cells):

@@ -4,7 +4,7 @@ import numpy as np
 
 from aerosim.core.constants import k_air, knudsen_beta, mean_free_path
 from aerosim.gas import ALPHA
-from aerosim.structure.honeycomb_defects import distance_to_wall, image_of
+from aerosim.structure._raster import distance_to_wall, image_of
 
 NAME = "Monte Carlo"
 LEVEL = "detailed"
@@ -12,7 +12,7 @@ ORDER = 3
 HELP = (
     "Starts many virtual molecules at random points in the pores, flying in random 3D "
     "directions, and measures how far each straight flight goes from wall to wall. The mean "
-    "flight (mean chord) is the pore size the gas really feels in this shape, cracks and "
+    "flight (mean chord) is the pore size the gas really feels in this shape, "
     "corners included. Half of it is the equivalent plate gap, which goes into the Knudsen "
     "formula; for two parallel plates this gives exactly the Knudsen formula."
     " ⚠ Accuracy: random sampling, so results carry a few % of noise (the parallel-plate test "

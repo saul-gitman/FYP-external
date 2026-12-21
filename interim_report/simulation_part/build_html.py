@@ -343,30 +343,24 @@ def make_tornado(md_text):
 
 
 def make_pictures():
-    """Ideal and default-defects pixel pictures, drawn by the simulator's own structure code."""
+    """Ideal honeycomb pixel picture, drawn by the simulator's own structure code."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     sys.path.insert(0, str(REPO))
-    from aerosim.structure import honeycomb_defects as hd
-    v = {k: i["value"] for k, i in hd.INPUTS.items()}
-    d, t = v["d"] * 1e-6, v["t"] * 1e-6
-    common = dict(cells=int(v["cells"]), px_per_cell=int(v["px_per_cell"]), seed=int(v.get("seed", 1)))
-    pics = [("Ideal honeycomb", hd.picture(d, t, **common)),
-            ("Default defects", hd.picture(d, t, spread=v["spread"] / 100, wall_var=v["wall_var"] / 100,
-                                           cracks=v["cracks"] / 100, cracked=v.get("cracked", 100) / 100, **common))]
-    fig, axes = plt.subplots(1, 2, figsize=(8, 3.9), dpi=150)
-    for ax, (title, pic) in zip(axes, pics, strict=True):
-        ax.imshow(pic["s"] > 0, cmap="Greys", interpolation="nearest")
-        ax.set_title(title, fontsize=11)
-        ax.set_xticks([])
-        ax.set_yticks([])
+    from aerosim.structure import _raster, honeycomb
+    inputs = {k: spec["value"] for k, spec in honeycomb.INPUTS.items()}
+    pic = _raster.image_of(honeycomb.run(None, inputs, {}))
+    fig, ax = plt.subplots(figsize=(4, 3.9), dpi=150)
+    ax.imshow(pic["_s"] > 0, cmap="Greys", interpolation="nearest")
+    ax.set_title("Ideal honeycomb", fontsize=11)
+    ax.set_axis_off()
     fig.tight_layout()
     buf = io.BytesIO()
     fig.savefig(buf, format="png")
     plt.close(fig)
     (FIGURES / "pictures.png").write_bytes(buf.getvalue())
-    return f'<img src="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}" alt="pixel pictures">'
+    return f'<img src="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}" alt="Ideal honeycomb">'
 
 
 def make_handoff():

@@ -7,7 +7,7 @@ from aerosim.__main__ import run
 def probe(label,func):
     try:print(label,func())
     except Exception as e:print(label,type(e).__name__,str(e))
-for row,method,values in [('solid','formula',{'k_wall':-4}),('gas','knudsen',{'alpha':0}),('gas','knudsen',{'alpha':3}),('structure','honeycomb_defects',{'cracked':150}),('radiation','rosseland',{'n':0})]:
+for row,method,values in [('solid','formula',{'k_wall':-4}),('gas','knudsen',{'alpha':0}),('gas','knudsen',{'alpha':3}),('radiation','rosseland',{'n':0})]:
     probe((row,method,values),lambda:State().run(row,method,values)['summary'])
 s=State()
 s.run('structure','honeycomb',{'t':0})

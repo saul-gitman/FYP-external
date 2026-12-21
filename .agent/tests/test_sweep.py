@@ -60,7 +60,7 @@ def test_no_argument_sweep_is_unchanged(tmp_path):
     [
         (["solid.nope=1:2"], "solid/formula has no input 'nope'"),
         (["foo.k_wall=1:2"], "unknown row 'foo'"),
-        (["structure.cracks=0:15"], "no input 'cracks'"),  # needs structure=honeycomb_defects
+        (["structure.cracks=0:15"], "no input 'cracks'"),
         (["solid.k_wall=1:2", "hold=t"], "only to a structure.d sweep"),
         (["structure.d=5:500:3", "hold=pitch"], "hold=pitch needs d"),
         (["solid.k_wall=0:10:5:log"], "log sweep"),

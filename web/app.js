@@ -207,21 +207,6 @@ function buildStructure(geo) {
       const h = Math.min(...geo.centres.map(([cx, cy]) => hexSize(x - cx, y - cy)));
       return h > geo.pitch - geo.wall;
     };
-  } else if (geo.kind === "pixels") {
-    const ny = geo.wall.length, nx = geo.wall[0].length, w = box[0] / nx * scale, h = box[1] / ny * scale;
-    let count = 0;
-    geo.wall.forEach(line => { for (const c of line) if (c === "1") count++; });
-    const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(w, h, DEPTH), wallMat, count);
-    const m = new THREE.Matrix4();
-    let n = 0;
-    geo.wall.forEach((line, j) => {
-      for (let i = 0; i < nx; i++) if (line[i] === "1") {
-        m.makeTranslation(((i + 0.5) / nx - 0.5) * box[0] * scale, ((j + 0.5) / ny - 0.5) * box[1] * scale, DEPTH / 2);
-        mesh.setMatrixAt(n++, m);
-      }
-    });
-    group.add(mesh);
-    isWall = (fx, fy) => geo.wall[Math.min(ny - 1, Math.floor(fy * ny))][Math.min(nx - 1, Math.floor(fx * nx))] === "1";
   }
   group.position.y = -DEPTH / 2;
   placeAxes();

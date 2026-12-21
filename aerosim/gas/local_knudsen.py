@@ -5,14 +5,14 @@ from scipy.ndimage import distance_transform_edt
 
 from aerosim.core.constants import k_air, knudsen_beta, mean_free_path
 from aerosim.gas import ALPHA
-from aerosim.structure.honeycomb_defects import image_of
+from aerosim.structure._raster import image_of
 
 NAME = "Local Kn"
 LEVEL = "detailed"
 ORDER = 2
 HELP = (
     "Finds the local pore size at every air pixel of the picture: the diameter of the largest "
-    "circle that fits in the pore and covers that pixel. Narrow cracks and corners get a small "
+    "circle that fits in the pore and covers that pixel. Pore corners get a small "
     "size, so the air there conducts less. The result is a map of gas conductivity."
     " ⚠ Accuracy: measured on the drawn walls (1.2 µm instead of 0.27 µm), so the pores are "
     "slightly narrower than real: 25.95 against 26.11 mW/m·K for wide pores. At 1 kPa it is "

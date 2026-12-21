@@ -49,9 +49,11 @@ async function runRow(page, row, methodIndex) {
     console.log("tooltip:", (await page.locator("#tip").textContent()).slice(0, 90), "…");
     await page.screenshot({ path: path.join(OUT, "ui_2_hover.png") });
 
-    console.log("detailed structure/defects:", await runRow(page, "structure", 1));
-    await page.waitForTimeout(800);
-    await page.screenshot({ path: path.join(OUT, "ui_3_defects.png") });
+    const structure = page.locator('.row[data-row="structure"] .capsule button');
+    if (await structure.count() !== 1 || !(await structure.innerText()).includes("Honeycomb")) {
+      throw new Error("Expected only Honeycomb in the structure row");
+    }
+    console.log("detailed gas/Local Kn:", await runRow(page, "gas", 1));
     console.log("footer:", (await page.locator("footer").innerText()).replace(/\n/g, " | "));
   } finally {
     await browser.close();

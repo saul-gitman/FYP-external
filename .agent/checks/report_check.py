@@ -50,22 +50,6 @@ NUMBERS = [
     ("74.3", "sweep_structure_pressure.csv", 0, "total_par_mW_mK", 1),
     ("548.5", "sweep_structure_pressure_k_wall61.4.csv", 0, "total_trans_mW_mK", 1),
     ("1093.7", "sweep_structure_pressure_k_wall61.4.csv", 0, "total_par_mW_mK", 1),
-    ("57.9", "sweep_structure_cracks.csv", 0, "total_trans_mW_mK", 1),
-    ("95.4", "sweep_structure_cracks.csv", 0, "total_par_mW_mK", 1),
-    ("45.4", "sweep_structure_cracks.csv", 2, "total_trans_mW_mK", 1),
-    ("92.0", "sweep_structure_cracks.csv", 2, "total_par_mW_mK", 1),
-    ("39.2", "sweep_structure_cracks.csv", -1, "total_trans_mW_mK", 1),
-    ("85.2", "sweep_structure_cracks.csv", -1, "total_par_mW_mK", 1),
-    ("488.9", "sweep_structure_cracks_k_wall61.4.csv", 0, "total_trans_mW_mK", 1),
-    ("1093.5", "sweep_structure_cracks_k_wall61.4.csv", 0, "total_par_mW_mK", 1),
-    ("74.3", "sweep_structure_cracks_k_wall61.4.csv", 2, "total_trans_mW_mK", 1),
-    ("1042.1", "sweep_structure_cracks_k_wall61.4.csv", 2, "total_par_mW_mK", 1),
-    ("49.7", "sweep_structure_cracks_k_wall61.4.csv", -1, "total_trans_mW_mK", 1),
-    ("935.8", "sweep_structure_cracks_k_wall61.4.csv", -1, "total_par_mW_mK", 1),
-    ("174.3", "sweep_structure_cracked_k_wall61.4.csv", 5, "total_trans_mW_mK", 1),
-    ("1069.4", "sweep_structure_cracked_k_wall61.4.csv", 5, "total_par_mW_mK", 1),
-    ("51.3", "sweep_structure_cracked.csv", 5, "total_trans_mW_mK", 1),
-    ("93.8", "sweep_structure_cracked.csv", 5, "total_par_mW_mK", 1),
 ]
 
 
